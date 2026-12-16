@@ -1,0 +1,22 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+frontend/dist/
+build/
+*.egg-info/
+
+# Local database & OS junk
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db

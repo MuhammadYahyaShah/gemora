@@ -1,0 +1,252 @@
+﻿@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-cinzel: "Marcellus", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F5EF;
+    color: #171717;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark body {
+    background-color: #141413;
+    color: #F4F1EA;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  .font-brand {
+    font-family: var(--font-cinzel);
+  }
+}
+
+/* Harmonized Dark Mode Surfaces across all routes */
+html.dark .bg-\[\#F8F5EF\],
+html.dark .bg-\[\#FAF8F4\] {
+  background-color: #141413 !important;
+}
+html.dark .bg-\[\#F8F5EF\]\/95,
+html.dark .bg-\[\#FAF8F4\]\/95 {
+  background-color: rgba(20, 20, 19, 0.92) !important;
+}
+html.dark .bg-\[\#F1ECE1\],
+html.dark .bg-\[\#F3EFE8\],
+html.dark .bg-\[\#F2EDE4\],
+html.dark .bg-\[\#ECE6DC\] {
+  background-color: #1C1B19 !important;
+}
+html.dark .bg-white {
+  background-color: #1A1918 !important;
+}
+html.dark .text-\[\#171717\],
+html.dark .text-\[\#111513\],
+html.dark .text-\[\#1C2420\] {
+  color: #F4F1EA !important;
+}
+html.dark .text-\[\#858078\],
+html.dark .text-\[\#5C574F\],
+html.dark .text-\[\#5E584F\],
+html.dark .text-\[\#6B655C\],
+html.dark .text-\[\#6E685F\],
+html.dark .text-\[\#787166\],
+html.dark .text-\[\#7A746A\],
+html.dark .text-\[\#4A463F\] {
+  color: #A39E93 !important;
+}
+html.dark .text-\[\#A88B59\],
+html.dark .text-\[\#8A6B36\],
+html.dark .text-\[\#9A7840\] {
+  color: #D6C3A1 !important;
+}
+html.dark .border-\[\#E7E1D6\],
+html.dark .border-\[\#E5DFD5\],
+html.dark .border-\[\#E6DFD3\],
+html.dark .border-\[\#DFD7C8\],
+html.dark .border-\[\#D8D0C3\],
+html.dark .border-\[\#D6CEC0\],
+html.dark .border-\[\#EFEAE1\] {
+  border-color: #2B2926 !important;
+}
+
+/* Slow 11s Cinematic Ken Burns Zoom for Hero & Editorial Banners */
+@keyframes slowCinematicZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cinematic-zoom {
+  animation: slowCinematicZoom 16s ease-in-out infinite;
+}
+
+.hero-stagger-1 {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stagger-2 {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.hero-stagger-3 {
+  animation: heroFadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.hero-stagger-4 {
+  animation: heroFadeUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.97) translateY(16px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.reveal-stagger-1 { transition-delay: 0.06s; }
+.reveal-stagger-2 { transition-delay: 0.14s; }
+.reveal-stagger-3 { transition-delay: 0.22s; }
+.reveal-stagger-4 { transition-delay: 0.30s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinematic-zoom,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4 {
+    animation: none !important;
+  }
+  .reveal-up, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+
+
+/* Directional Cursor-Tracking Spotlight & Border Sheen (Gemora Champagne Gold) */
+.gem-glow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.gem-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    110px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(168, 139, 89, 0.26),
+    rgba(214, 195, 161, 0.10) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.28s ease;
+  z-index: -1;
+}
+
+html.dark .gem-glow::before {
+  background: radial-gradient(
+    115px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(214, 195, 161, 0.28),
+    rgba(168, 139, 89, 0.12) 45%,
+    transparent 75%
+  );
+}
+
+.gem-glow:hover::before {
+  opacity: 1;
+}
+
+.gem-glow:hover {
+  box-shadow: 0 8px 24px -10px rgba(168, 139, 89, 0.35);
+}
+
+/* Variant for solid dark/gold primary buttons so the highlight glints across the fill */
+.gem-glow-solid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.gem-glow-solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    130px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 248, 231, 0.32),
+    rgba(214, 195, 161, 0.14) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.gem-glow-solid:hover::before {
+  opacity: 1;
+}
+
+.gem-glow-solid:hover {
+  box-shadow: 0 10px 28px -10px rgba(168, 139, 89, 0.45);
+}
