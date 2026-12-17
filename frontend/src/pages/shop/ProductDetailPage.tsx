@@ -55,12 +55,7 @@ export const ProductDetailPage: React.FC = () => {
   const { data: relatedData } = useQuery({
     queryKey: ['related-products', product?.gemstone_type],
     enabled: Boolean(product?.gemstone_type),
-    queryFn: async () =>
-      (
-        await api.get<PaginatedProducts>('/products', {
-          params: { gemstone_type: product?.gemstone_type, page_size: 5 },
-        })
-      ).data,
+    queryFn: () => fetchProductsWithFallback(async () => (await api.get<PaginatedProducts>('/products', { params: { gemstone_type: product?.gemstone_type, page_size: 5 } })).data, { gemstone_type: product?.gemstone_type, page_size: 5 }),
   });
 
   if (isLoading) {

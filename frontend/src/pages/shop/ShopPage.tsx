@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { api } from '../../api/client';
+import { fetchCategoriesWithFallback, fetchProductsWithFallback } from '../../api/demoFallback';
 import { Category, PaginatedProducts, Product } from '../../types';
 import { ProductCard } from '../../components/ProductCard';
 import { useAuth } from '../../context/AuthContext';
@@ -25,7 +26,7 @@ export const ShopPage: React.FC = () => {
 
   const { data: categories } = useQuery({
     queryKey: ['categories'],
-    queryFn: async () => (await api.get<Category[]>('/categories')).data,
+    queryFn: () => fetchCategoriesWithFallback(async () => (await api.get<Category[]>('/categories')).data),
   });
 
   const { data: wishlist } = useQuery({
@@ -56,7 +57,7 @@ export const ShopPage: React.FC = () => {
       if (gemstoneType.trim()) params.gemstone_type = gemstoneType.trim();
       if (origin.trim()) params.origin = origin.trim();
       if (maxPrice) params.max_price = Number(maxPrice);
-      return (await api.get<PaginatedProducts>('/products', { params })).data;
+            return fetchProductsWithFallback(async () => (await api.get<PaginatedProducts>('/products', { params })).data, params);
     },
   });
 

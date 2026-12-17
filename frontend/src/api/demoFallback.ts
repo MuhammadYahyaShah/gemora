@@ -1,0 +1,102 @@
+let cachedPayload: { categories: any[]; items: any[] } | null = null;
+
+async function getDemoPayload() {
+  if (cachedPayload) return cachedPayload;
+  const res = await fetch('/data/vault-items.json');
+  if (!res.ok) {
+    throw new Error('Failed to load /data/vault-items.json');
+  }
+  cachedPayload = await res.json();
+  return cachedPayload!;
+}
+
+export async function fetchCategoriesWithFallback(liveFetcher: () => Promise<any[]>) {
+  try {
+    const data = await liveFetcher();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    const payload = await getDemoPayload();
+    return Array.isArray(payload.categories) ? payload.categories : [];
+  }
+}
+
+export async function fetchProductsWithFallback(
+  liveFetcher: () => Promise<any>,
+  params?: Record<string, any>
+) {
+  try {
+    const data = await liveFetcher();
+    if (data && Array.isArray(data.items)) return data;
+    if (Array.isArray(data)) return { items: data, total: data.length };
+    throw new Error('Unexpected products response shape');
+  } catch {
+    const payload = await getDemoPayload();
+    let list = Array.isArray(payload.items) ? [...payload.items] : [];
+
+    if (params?.is_featured) {
+      list = list.filter((item) => Boolean(item.is_featured));
+    }
+    if (params?.category_id) {
+      list = list.filter((item) => Number(item.category_id) === Number(params.category_id));
+    }
+    if (params?.gemstone_type) {
+      const gt = String(params.gemstone_type).toLowerCase();
+      list = list.filter(
+        (item) =>
+          String(item.gemstone_type || '').toLowerCase().includes(gt) ||
+          String(item.title || '').toLowerCase().includes(gt)
+      );
+    }
+    if (params?.origin) {
+      const orig = String(params.origin).toLowerCase();
+      list = list.filter((item) => String(item.origin || '').toLowerCase().includes(orig));
+    }
+    if (params?.search) {
+      const q = String(params.search).toLowerCase();
+      list = list.filter(
+        (item) =>
+          String(item.title || '').toLowerCase().includes(q) ||
+          String(item.description || '').toLowerCase().includes(q) ||
+          String(item.gemstone_type || '').toLowerCase().includes(q) ||
+          String(item.origin || '').toLowerCase().includes(q)
+      );
+    }
+    if (params?.max_price !== undefined && params?.max_price !== '') {
+      const cap = Number(params.max_price);
+      if (!Number.isNaN(cap)) {
+        list = list.filter((item) => Number(item.price || 0) <= cap);
+      }
+    }
+
+    if (params?.sort_by === 'price_asc') {
+      list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+    } else if (params?.sort_by === 'price_desc') {
+      list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+    }
+
+    const total = list.length;
+    const page = Math.max(1, Number(params?.page) || 1);
+    const pageSize = Math.max(1, Number(params?.page_size) || total || 12);
+    const start = (page - 1) * pageSize;
+    const items = list.slice(start, start + pageSize);
+
+    return { items, total, page, page_size: pageSize };
+  }
+}
+
+export async function fetchProductByIdWithFallback(
+  id: string | number | undefined,
+  liveFetcher: () => Promise<any>
+) {
+  try {
+    return await liveFetcher();
+  } catch {
+    const payload = await getDemoPayload();
+    const list = Array.isArray(payload.items) ? payload.items : [];
+    return (
+      list.find((item) => String(item.id) === String(id) || String(item.slug) === String(id)) ||
+      list[0] ||
+      null
+    );
+  }
+}

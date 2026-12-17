@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, ArrowUpRight, Compass, Gem, Search, ShieldCheck, Sparkles } from 'lucide-react';
 import { api } from '../../api/client';
+import { fetchProductsWithFallback } from '../../api/demoFallback';
 import { PaginatedProducts } from '../../types';
 import { ProductCard } from '../../components/ProductCard';
 import { ScrollSection } from '../../components/ScrollSection';
@@ -48,13 +49,12 @@ export const HomePage: React.FC = () => {
 
   const { data: featuredData, isLoading: featuredLoading } = useQuery({
     queryKey: ['featured-products'],
-    queryFn: async () =>
-      (await api.get<PaginatedProducts>('/products', { params: { is_featured: true, page_size: 8 } })).data,
+    queryFn: () => fetchProductsWithFallback(async () => (await api.get<PaginatedProducts>('/products', { params: { is_featured: true, page_size: 8 } })).data, { is_featured: true, page_size: 8 }),
   });
 
   const { data: recentData } = useQuery({
     queryKey: ['recent-products'],
-    queryFn: async () => (await api.get<PaginatedProducts>('/products', { params: { page_size: 4 } })).data,
+    queryFn: () => fetchProductsWithFallback(async () => (await api.get<PaginatedProducts>('/products', { params: { page_size: 4 } })).data, { page_size: 4 }),
   });
 
   const handleSearch = (e: React.FormEvent) => {
