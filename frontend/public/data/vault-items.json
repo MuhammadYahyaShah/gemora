@@ -1,1 +1,62 @@
-{"categories": , "items": }
+{
+  "categories": [
+    { "id": 1, "name": "Sapphires", "slug": "sapphires", "description": "Corundum specimens across blue, padparadscha, and fancy hues." },
+    { "id": 2, "name": "Emeralds", "slug": "emeralds", "description": "Beryl specimens valued for rich green saturation and clarity." },
+    { "id": 3, "name": "Rubies", "slug": "rubies", "description": "Crimson corundum gemstones with strong fluorescence and fire." },
+    { "id": 4, "name": "Tourmalines", "slug": "tourmalines", "description": "Vibrant tourmaline crystals and faceted collector stones." }
+  ],
+  "items": [
+    {
+      "id": 101,
+      "title": "Royal Ceylon Blue Sapphire",
+      "slug": "royal-ceylon-blue-sapphire",
+      "category_id": 1,
+      "category": "Sapphires",
+      "price": 4850,
+      "is_featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80"
+      ],
+      "description": "Cushion-cut sapphire with deep royal blue tone, lively brilliance, and documented origin."
+    },
+    {
+      "id": 102,
+      "title": "Swat Valley Emerald Specimen",
+      "slug": "swat-valley-emerald-specimen",
+      "category_id": 2,
+      "category": "Emeralds",
+      "price": 3200,
+      "is_featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80"
+      ],
+      "description": "Rich green step-cut emerald showcasing natural crystal character and strong luster."
+    },
+    {
+      "id": 103,
+      "title": "Burmese Pigeon-Blood Ruby",
+      "slug": "burmese-pigeon-blood-ruby",
+      "category_id": 3,
+      "category": "Rubies",
+      "price": 6400,
+      "is_featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80"
+      ],
+      "description": "Vibrant crimson ruby with crisp cutting, eye-catching dispersion, and vault provenance."
+    },
+    {
+      "id": 104,
+      "title": "Paraiba-Tone Tourmaline",
+      "slug": "paraiba-tone-tourmaline",
+      "category_id": 4,
+      "category": "Tourmalines",
+      "price": 2750,
+      "is_featured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80"
+      ],
+      "description": "Electric blue-green tourmaline selected for saturated color and clean table facets."
+    }
+  ]
+}
