@@ -1,136 +1,553 @@
 {
   "categories": [
-    { "id": 1, "name": "Emeralds", "slug": "emeralds", "description": "Unheated Swat Valley and Panjshir emeralds." },
-    { "id": 2, "name": "Rubies", "slug": "rubies", "description": "Vivid Jegdalek and Mogok rubies." },
-    { "id": 3, "name": "Sapphires", "slug": "sapphires", "description": "Ceylon and Kashmir-tone sapphires." },
-    { "id": 4, "name": "Aquamarines", "slug": "aquamarines", "description": "Glacial sea-blue Skardu and Shigar beryls." },
-    { "id": 5, "name": "Tourmalines", "slug": "tourmalines", "description": "High-saturation collector tourmalines." }
+    {
+      "id": 2,
+      "name": "Gemstones",
+      "slug": "gemstones-e1dd7a",
+      "description": "Loose faceted and cabochon natural gemstones"
+    },
+    {
+      "id": 3,
+      "name": "Rings",
+      "slug": "rings-a2d996",
+      "description": "Handcrafted 925 sterling silver and gold gemstone rings"
+    },
+    {
+      "id": 4,
+      "name": "Raw Minerals",
+      "slug": "raw-minerals-463ee2",
+      "description": "Collector-grade rough crystals and mineral specimens"
+    },
+    {
+      "id": 5,
+      "name": "Crystals",
+      "slug": "crystals-c94d0e",
+      "description": "Natural quartz, tourmaline, and display crystal formations"
+    },
+    {
+      "id": 6,
+      "name": "Natural Gemstones",
+      "slug": "natural-gemstones",
+      "description": "Untreated loose specimens sourced directly from Swat, Hunza, Skardu, and Panjshir."
+    },
+    {
+      "id": 7,
+      "name": "925 Silver Rings",
+      "slug": "925-silver-rings",
+      "description": "Hand-forged Peshawar sterling silver signet and bezel rings set with natural stones."
+    },
+    {
+      "id": 8,
+      "name": "Collector Specimens",
+      "slug": "collector-specimens",
+      "description": "Museum-grade crystals and rare mineral specimens in matrix."
+    }
   ],
   "items": [
     {
-      "id": 101,
-      "name": "Swat Valley Unheated Emerald",
-      "slug": "swat-valley-unheated-emerald",
+      "id": 1,
+      "name": "Natural Swat Valley Emerald",
+      "slug": "natural-swat-valley-emerald-f6a2e5",
       "gemstone_type": "Emerald",
-      "category_id": 1,
-      "weight_carats": 1.85,
+      "category_id": 2,
+      "weight_carats": 2.4,
       "origin": "Swat Valley, Pakistan",
-      "color": "Vivid Green",
-      "cut": "Emerald Cut",
-      "treatment": "Unheated / Minor Cedar Oil",
+      "color": "Vivid Lush Green",
+      "cut": "Emerald Step Cut",
+      "treatment": "Minor Cedar Oil",
+      "certification": null,
+      "price_pkr": 48000.0,
+      "stock_quantity": 1,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Vivid velvety green Swat emerald with classic Jardin inclusions.",
+      "description": "Sourced directly from the famed Mingora mines of Swat Valley, this 2.40-carat natural emerald displays intense saturated green brilliance prized by collectors worldwide.",
+      "seo_description": "Natural 2.40 ct Swat Valley Emerald from Pakistan. Emerald cut, minor oil treatment.",
+      "tags": [
+        "emerald",
+        "swat emerald",
+        "pakistani gemstones",
+        "green gemstone"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T12:41:28.723701+05:00"
+    },
+    {
+      "id": 2,
+      "name": "Badakhshan Pigeon-Blood Ruby",
+      "slug": "badakhshan-pigeon-blood-ruby-0465ec",
+      "gemstone_type": "Ruby",
+      "category_id": 2,
+      "weight_carats": 3.5,
+      "origin": "Badakhshan, Afghanistan",
+      "color": "Deep Crimson Red",
+      "cut": "Oval",
+      "treatment": "Heat-treated",
+      "certification": null,
+      "price_pkr": 25000.0,
+      "stock_quantity": 3,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "3.50-carat oval-cut deep red natural ruby from Badakhshan.",
+      "description": "A richly saturated 3.50-carat natural ruby from Badakhshan, Afghanistan, expertly cut into a balanced oval silhouette with fiery red internal reflections.",
+      "seo_description": "3.50 ct Natural Badakhshan Ruby, deep red oval cut. Available with Cash on Delivery in Pakistan.",
+      "tags": [
+        "ruby",
+        "afghan ruby",
+        "oval ruby",
+        "deep red gemstone"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1551122089-4e3e72477432?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T12:41:28.723710+05:00"
+    },
+    {
+      "id": 3,
+      "name": "Skardu Aquamarine Crystal Specimen",
+      "slug": "skardu-aquamarine-crystal-specimen-cc8bea",
+      "gemstone_type": "Aquamarine",
+      "category_id": 4,
+      "weight_carats": 14.8,
+      "origin": "Shigar Valley, Skardu",
+      "color": "Glacier Ice Blue",
+      "cut": "Natural Hexagonal Prism",
+      "treatment": "Natural / Untreated",
+      "certification": null,
+      "price_pkr": 18500.0,
+      "stock_quantity": 3,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Terminated natural aquamarine crystal specimen from Shigar, Gilgit-Baltistan.",
+      "description": "An unheated, naturally terminated hexagonal aquamarine crystal extracted from high-altitude pegmatites in Shigar Valley, Skardu.",
+      "seo_description": "Natural unheated Skardu Aquamarine crystal specimen (14.80 ct) from Gilgit-Baltistan.",
+      "tags": [
+        "aquamarine",
+        "skardu minerals",
+        "raw crystal",
+        "gilgit baltistan"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T12:41:28.723713+05:00"
+    },
+    {
+      "id": 4,
+      "name": "925 Silver Afghan Lapis Lazuli Ring",
+      "slug": "925-silver-afghan-lapis-lazuli-ring-c4e43a",
+      "gemstone_type": "Lapis Lazuli",
+      "category_id": 3,
+      "weight_carats": 6.2,
+      "origin": "Sar-e-Sang, Afghanistan",
+      "color": "Royal Ultramarine Blue",
+      "cut": "Cabochon",
+      "treatment": "Natural / Untreated",
+      "certification": null,
+      "price_pkr": 8500.0,
+      "stock_quantity": 4,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Handcrafted Peshawari 925 sterling silver ring set with natural lapis lazuli.",
+      "description": "Artisan-forged in Peshawar using solid 925 sterling silver and crowned with a natural Sar-e-Sang lapis lazuli cabochon speckled with golden pyrite.",
+      "seo_description": "Handcrafted 925 Silver Lapis Lazuli Ring under PKR 10,000. Natural Afghan stone.",
+      "tags": [
+        "lapis lazuli ring",
+        "silver ring pakistan",
+        "under 10000",
+        "men gemstone ring"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T12:41:28.723717+05:00"
+    },
+    {
+      "id": 7,
+      "name": "Imperial Swat Valley Emerald",
+      "slug": "imperial-swat-valley-emerald",
+      "gemstone_type": "Emerald",
+      "category_id": 6,
+      "weight_carats": 3.42,
+      "origin": "Swat Valley, Khyber Pakhtunkhwa",
+      "color": "Vivid Chromium Green",
+      "cut": "Octagonal Step Cut",
+      "treatment": "Unenhanced / Natural",
       "certification": "Peshawar Gemological Lab",
-      "price_pkr": 485000,
+      "price_pkr": 48500.0,
       "stock_quantity": 2,
       "is_featured": true,
       "is_sold": false,
-      "short_description": "Natural Swat emerald with deep green saturation and lively luster.",
-      "description": "Rich natural green Swat emerald with classic mineral jardin, crisp facet polish, and documented origin.",
-      "seo_description": "Natural unheated Swat Valley emerald specimen in the GEMORA vault.",
-      "tags": ["emerald", "swat", "unheated", "pakistan"],
-      "images": [
-        "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80"
+      "short_description": "Velvety chromium-rich Swat emerald with exceptional crystal transparency.",
+      "description": "Mined from the historic Mingora-Fizagat emerald belt in Swat Valley. Exhibits intense bluish-green saturation with classic jardin inclusions confirming natural origin. Custom faceted in our Namak Mandi lapidary studio.",
+      "seo_description": "Natural 3.42 carat Swat Valley emerald faceted in Peshawar with full provenance disclosure.",
+      "tags": [
+        "Swat Emerald",
+        "Emerald",
+        "Natural",
+        "Collector"
       ],
-      "created_at": "2026-12-01T10:00:00Z"
+      "images": [
+        "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076466+05:00"
     },
     {
-      "id": 102,
-      "name": "Jegdalek Crimson Ruby Specimen",
-      "slug": "jegdalek-crimson-ruby-specimen",
+      "id": 8,
+      "name": "Jegdalek Pigeon-Blood Ruby",
+      "slug": "jegdalek-pigeon-blood-ruby",
       "gemstone_type": "Ruby",
-      "category_id": 2,
-      "weight_carats": 1.42,
-      "origin": "Jegdalek, Afghanistan",
-      "color": "Crimson Red",
-      "cut": "Oval Mixed Cut",
-      "treatment": "Unheated",
-      "certification": "Vault Provenance Dossier",
-      "price_pkr": 740000,
+      "category_id": 6,
+      "weight_carats": 2.18,
+      "origin": "Jegdalek, Kabul Province",
+      "color": "Deep Pigeon-Blood Crimson",
+      "cut": "Cushion Mixed Cut",
+      "treatment": "Unheated / Untreated",
+      "certification": "IGI Certified",
+      "price_pkr": 62000.0,
       "stock_quantity": 1,
       "is_featured": true,
       "is_sold": false,
-      "short_description": "Lively crimson ruby with strong fluorescence and vibrant fire.",
-      "description": "Lively crimson ruby with strong fluorescence, vibrant fire, and vault provenance dossier.",
-      "seo_description": "Crimson ruby collector specimen from Jegdalek in the GEMORA vault.",
-      "tags": ["ruby", "crimson", "unheated", "collector"],
-      "images": [
-        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80"
+      "short_description": "Fluorescent unheated corundum with rich crimson brilliance.",
+      "description": "Sourced through Peshawar's heritage gemstone traders from the marble-hosted deposits of Jegdalek. Displays strong red UV fluorescence and lively internal brilliance without thermal enhancement.",
+      "seo_description": "Unheated 2.18 ct Jegdalek pigeon-blood ruby available in Peshawar with insured COD.",
+      "tags": [
+        "Ruby",
+        "Pigeon Blood",
+        "Unheated",
+        "Jegdalek"
       ],
-      "created_at": "2026-12-02T10:00:00Z"
+      "images": [
+        "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076472+05:00"
     },
     {
-      "id": 103,
-      "name": "Royal Ceylon Blue Sapphire",
-      "slug": "royal-ceylon-blue-sapphire",
+      "id": 9,
+      "name": "Kashmir-Tone Royal Blue Sapphire",
+      "slug": "kashmir-tone-royal-blue-sapphire",
       "gemstone_type": "Sapphire",
-      "category_id": 3,
-      "weight_carats": 2.14,
-      "origin": "Ratnapura, Sri Lanka",
-      "color": "Royal Blue",
-      "cut": "Cushion Mixed Cut",
-      "treatment": "Unheated",
-      "certification": "Vault Provenance Dossier",
-      "price_pkr": 690000,
+      "category_id": 6,
+      "weight_carats": 2.85,
+      "origin": "Batakundi Corridor, KP",
+      "color": "Velvet Royal Cornflower Blue",
+      "cut": "Oval Brilliant",
+      "treatment": "Unheated / Natural",
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 54000.0,
       "stock_quantity": 2,
       "is_featured": true,
       "is_sold": false,
-      "short_description": "Velvety royal blue cushion sapphire with bright scintillation.",
-      "description": "Velvety blue cushion sapphire with bright scintillation and balanced saturation.",
-      "seo_description": "Royal Ceylon blue sapphire in the GEMORA vault.",
-      "tags": ["sapphire", "ceylon", "royal-blue", "cushion"],
-      "images": [
-        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80"
+      "short_description": "Saturated royal blue sapphire with crisp pavilion scintillation.",
+      "description": "A balanced oval-cut natural sapphire boasting rich royal blue hue across daylight and incandescent lighting. Precision-polished facets maximize dispersion and brilliance.",
+      "seo_description": "Natural unheated 2.85 ct royal blue sapphire from Northern Pakistan.",
+      "tags": [
+        "Sapphire",
+        "Blue Sapphire",
+        "Neelam",
+        "Unheated"
       ],
-      "created_at": "2026-12-03T10:00:00Z"
+      "images": [
+        "https://images.unsplash.com/photo-1583937443566-6fe1a1c6e400?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076474+05:00"
     },
     {
-      "id": 104,
-      "name": "Skardu Glacial Aquamarine",
-      "slug": "skardu-glacial-aquamarine",
+      "id": 10,
+      "name": "Skardu Shigar Valley Aquamarine",
+      "slug": "skardu-shigar-valley-aquamarine",
       "gemstone_type": "Aquamarine",
-      "category_id": 4,
-      "weight_carats": 3.60,
-      "origin": "Skardu, Pakistan",
-      "color": "Glacial Sea Blue",
-      "cut": "Octagonal Step Cut",
+      "category_id": 6,
+      "weight_carats": 6.4,
+      "origin": "Shigar Valley, Gilgit-Baltistan",
+      "color": "Glacial Seafoam Blue",
+      "cut": "Emerald Rectangular Cut",
       "treatment": "Natural / Untreated",
-      "certification": "Peshawar Gemological Lab",
-      "price_pkr": 265000,
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 29500.0,
       "stock_quantity": 3,
       "is_featured": true,
       "is_sold": false,
-      "short_description": "High-clarity sea-blue Skardu aquamarine with bright reflections.",
-      "description": "High-clarity sea-blue Karakoram aquamarine cut for clean table transparency and bright reflections.",
-      "seo_description": "Glacial sea-blue Skardu aquamarine in the GEMORA vault.",
-      "tags": ["aquamarine", "skardu", "karakoram", "beryl"],
-      "images": [
-        "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=80"
+      "short_description": "Eye-clean high-altitude Karakoram beryl with crisp step facets.",
+      "description": "Recovered from high-elevation pegmatites in the Shigar Valley of Skardu. Loupe-clean clarity paired with a clean rectangular emerald cut delivers icy blue reflections.",
+      "seo_description": "Eye-clean 6.40 ct Skardu Shigar Valley aquamarine emerald cut.",
+      "tags": [
+        "Aquamarine",
+        "Skardu",
+        "Gilgit-Baltistan",
+        "Beryl"
       ],
-      "created_at": "2026-12-04T10:00:00Z"
+      "images": [
+        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076475+05:00"
     },
     {
-      "id": 105,
-      "name": "Shigar Collector Tourmaline",
-      "slug": "shigar-collector-tourmaline",
-      "gemstone_type": "Tourmaline",
-      "category_id": 5,
-      "weight_carats": 2.05,
-      "origin": "Shigar Valley, Pakistan",
-      "color": "Lagoon Blue-Green",
-      "cut": "Pear Mixed Cut",
-      "treatment": "Natural",
-      "certification": "Vault Provenance Dossier",
-      "price_pkr": 390000,
+      "id": 11,
+      "name": "Katlang Imperial Pink Topaz",
+      "slug": "katlang-imperial-pink-topaz",
+      "gemstone_type": "Topaz",
+      "category_id": 6,
+      "weight_carats": 2.65,
+      "origin": "Katlang, Mardan, KP",
+      "color": "Rose-Champagne Imperial Pink",
+      "cut": "Pear Brilliant",
+      "treatment": "Unheated / Natural",
+      "certification": "Peshawar Gemological Lab",
+      "price_pkr": 38000.0,
       "stock_quantity": 2,
+      "is_featured": true,
+      "is_sold": false,
+      "short_description": "Rare natural chromium-bearing pink topaz from Katlang.",
+      "description": "Katlang in Mardan is globally renowned as the premier source of natural unheated pink topaz. This pear-faceted specimen shows vibrant rose-pink fire without irradiation.",
+      "seo_description": "Rare natural 2.65 ct Katlang pink topaz from Mardan, Pakistan.",
+      "tags": [
+        "Pink Topaz",
+        "Katlang",
+        "Mardan",
+        "Rare"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076477+05:00"
+    },
+    {
+      "id": 12,
+      "name": "Hunza Flame Red Spinel",
+      "slug": "hunza-flame-red-spinel",
+      "gemstone_type": "Spinel",
+      "category_id": 6,
+      "weight_carats": 1.95,
+      "origin": "Hunza Valley, Gilgit-Baltistan",
+      "color": "Scarlet-Pink Flame",
+      "cut": "Cushion Cut",
+      "treatment": "Natural / Untreated",
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 34000.0,
+      "stock_quantity": 2,
+      "is_featured": true,
+      "is_sold": false,
+      "short_description": "Singly-refractive Hunza marble spinel with remarkable brilliance.",
+      "description": "Mined from the white crystalline marbles of Hunza. Natural spinel rivals ruby in luster and hardness (8 on Mohs scale) while remaining completely untreated.",
+      "seo_description": "Natural 1.95 ct Hunza Valley flame red spinel cushion cut.",
+      "tags": [
+        "Spinel",
+        "Hunza",
+        "Red Spinel",
+        "Natural"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1551122089-4e3e72477432?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076478+05:00"
+    },
+    {
+      "id": 13,
+      "name": "Peshawar Hand-Forged Swat Emerald Ring",
+      "slug": "peshawar-hand-forged-swat-emerald-ring",
+      "gemstone_type": "Emerald",
+      "category_id": 7,
+      "weight_carats": 2.4,
+      "origin": "Peshawar Atelier / Swat Stone",
+      "color": "Deep Forest Green",
+      "cut": "Cabochon Oval",
+      "treatment": "Natural / Untreated",
+      "certification": "925 Hallmarked Silver",
+      "price_pkr": 19500.0,
+      "stock_quantity": 4,
+      "is_featured": true,
+      "is_sold": false,
+      "short_description": "Solid 925 sterling silver signet ring hand-engraved in Peshawar.",
+      "description": "Hand-crafted by master silversmiths in Peshawar using solid 925 sterling silver with subtle floral side engraving and a secure closed-back comfort bezel.",
+      "seo_description": "Handcrafted 925 sterling silver ring set with natural Swat emerald.",
+      "tags": [
+        "Silver Ring",
+        "Swat Emerald",
+        "925 Silver",
+        "Peshawar"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076480+05:00"
+    },
+    {
+      "id": 14,
+      "name": "Yemeni Kabadi Aqeeq 925 Signet Ring",
+      "slug": "yemeni-kabadi-aqeeq-925-signet-ring",
+      "gemstone_type": "Agate",
+      "category_id": 7,
+      "weight_carats": 7.8,
+      "origin": "Yemen / Peshawar Setting",
+      "color": "Translucent Deep Honey-Crimson",
+      "cut": "High-Dome Oval Cabochon",
+      "treatment": "Natural / Unheated",
+      "certification": "925 Hallmarked Silver",
+      "price_pkr": 12500.0,
+      "stock_quantity": 5,
+      "is_featured": true,
+      "is_sold": false,
+      "short_description": "Classic Yemeni Aqeeq glowing deep amber-red under backlight.",
+      "description": "Authentic Yemeni Kabadi Aqeeq hand-set in a heavyweight Peshawar 925 sterling silver signet mount. Exhibits rich blood-orange translucency when held to light.",
+      "seo_description": "Authentic Yemeni Kabadi Aqeeq in solid 925 silver signet ring.",
+      "tags": [
+        "Aqeeq",
+        "Yemeni Aqeeq",
+        "Silver Ring",
+        "Signet"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076481+05:00"
+    },
+    {
+      "id": 15,
+      "name": "Chitral Golden-Green Peridot",
+      "slug": "chitral-golden-green-peridot",
+      "gemstone_type": "Peridot",
+      "category_id": 6,
+      "weight_carats": 4.15,
+      "origin": "Kohistan / Chitral, KP",
+      "color": "Luminous Olive-Lime Green",
+      "cut": "Cushion Checkerboard",
+      "treatment": "Natural / Untreated",
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 16500.0,
+      "stock_quantity": 3,
       "is_featured": false,
       "is_sold": false,
-      "short_description": "Vivid blue-green tourmaline specimen with strong brilliance.",
-      "description": "Vivid blue-green tourmaline specimen with strong brilliance and collector-grade clarity.",
-      "seo_description": "Shigar Valley collector tourmaline in the GEMORA vault.",
-      "tags": ["tourmaline", "shigar", "collector"],
-      "images": [
-        "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80"
+      "short_description": "High-dispersion Pakistani peridot famous worldwide for clarity.",
+      "description": "Pakistan produces the finest large-carat peridots in the world. This bright, eye-clean stone shows double refraction and lively lime-gold sparkle.",
+      "seo_description": "Natural 4.15 ct Chitral Pakistani peridot cushion cut.",
+      "tags": [
+        "Peridot",
+        "Chitral",
+        "Kohistan",
+        "Zabarjad"
       ],
-      "created_at": "2026-12-05T10:00:00Z"
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076482+05:00"
+    },
+    {
+      "id": 16,
+      "name": "Badakhshan Royal Lapis Lazuli Cabochon",
+      "slug": "badakhshan-royal-lapis-lazuli-cabochon",
+      "gemstone_type": "Lapis Lazuli",
+      "category_id": 8,
+      "weight_carats": 11.5,
+      "origin": "Sar-e-Sang, Badakhshan",
+      "color": "Ultramarine Blue with Gold Pyrite",
+      "cut": "Oval Cabochon",
+      "treatment": "Natural / Undyed",
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 9800.0,
+      "stock_quantity": 6,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Ancient Sar-e-Sang ultramarine lapis dusted with natural pyrite.",
+      "description": "Cut from dense first-grade Sar-e-Sang rough free of white calcite veins, showcasing deep royal ultramarine blue flecked with fine golden pyrite crystals.",
+      "seo_description": "Natural Sar-e-Sang Badakhshan lapis lazuli cabochon 11.50 ct.",
+      "tags": [
+        "Lapis Lazuli",
+        "Badakhshan",
+        "Lajward",
+        "Cabochon"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1583937443566-6fe1a1c6e400?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076484+05:00"
+    },
+    {
+      "id": 17,
+      "name": "Shengus Bi-Color Watermelon Tourmaline",
+      "slug": "shengus-bi-color-watermelon-tourmaline",
+      "gemstone_type": "Tourmaline",
+      "category_id": 8,
+      "weight_carats": 3.75,
+      "origin": "Shengus, Skardu, Gilgit-Baltistan",
+      "color": "Mint Green & Rubellite Pink",
+      "cut": "Emerald Baguette Cut",
+      "treatment": "Natural / Untreated",
+      "certification": "Maison Authenticity Dossier",
+      "price_pkr": 27000.0,
+      "stock_quantity": 1,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Naturally zoned Skardu elbaite tourmaline crystal.",
+      "description": "Mined from the famous Shengus pegmatite district in Gilgit-Baltistan. Exhibits a crisp natural color transition from pastel rubellite rose to sea-mint green.",
+      "seo_description": "Natural 3.75 ct Skardu bi-color tourmaline emerald cut.",
+      "tags": [
+        "Tourmaline",
+        "Skardu",
+        "Bi-Color",
+        "Shengus"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076485+05:00"
+    },
+    {
+      "id": 18,
+      "name": "Nishapuri Turquoise 925 Bezel Ring",
+      "slug": "nishapuri-turquoise-925-bezel-ring",
+      "gemstone_type": "Turquoise",
+      "category_id": 7,
+      "weight_carats": 5.2,
+      "origin": "Nishapur / Peshawar Setting",
+      "color": "Robin-Egg Sky Blue",
+      "cut": "Oval Cabochon",
+      "treatment": "Natural / Unstabilized",
+      "certification": "925 Hallmarked Silver",
+      "price_pkr": 14500.0,
+      "stock_quantity": 3,
+      "is_featured": false,
+      "is_sold": false,
+      "short_description": "Pure sky-blue Nishapuri Feroza set in hand-finished silver.",
+      "description": "Pure matrix-free robin-egg blue Nishapuri turquoise hand-set in a classic Peshawar 925 sterling silver ring with oxidized rope detailing.",
+      "seo_description": "Natural Nishapuri Feroza 925 sterling silver ring handcrafted in Peshawar.",
+      "tags": [
+        "Turquoise",
+        "Feroza",
+        "Nishapuri",
+        "Silver Ring"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1000&q=85"
+      ],
+      "created_at": "2026-12-11T16:12:00.076486+05:00"
+    },
+    {
+      "id": 19,
+      "name": "Natural Ruby",
+      "slug": "natural-ruby-46d9c3",
+      "gemstone_type": "Ruby",
+      "category_id": 7,
+      "weight_carats": 2.5,
+      "origin": "Swat Valley, Pakistan",
+      "color": "Crystal Red",
+      "cut": "Oval",
+      "treatment": "Natural / Untreated",
+      "certification": null,
+      "price_pkr": 18000.0,
+      "stock_quantity": 1,
+      "is_featured": true,
+      "is_sold": false,
+      "short_description": null,
+      "description": "2.50 ct natural Ruby from Swat Valley, Pakistan.",
+      "seo_description": null,
+      "tags": [],
+      "images": [
+        "/uploads/45a95841fce840bc89ad594b3d5384e3.png"
+      ],
+      "created_at": "2026-12-15T16:04:07.109273+05:00"
     }
   ]
 }
