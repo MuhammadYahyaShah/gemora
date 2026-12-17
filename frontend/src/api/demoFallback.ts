@@ -17,12 +17,8 @@ async function getDemoPayload(): Promise<DemoVaultPayload> {
   return cachedPayload;
 }
 
-function getItemTitle(item: any): string {
-  return String(item?.name ?? item?.title ?? '');
-}
-
-function getItemPrice(item: any): number {
-  return Number(item?.price_usd ?? item?.price ?? 0);
+function getItemPricePkr(item: Product): number {
+  return Number(item.price_pkr ?? 0);
 }
 
 export async function fetchCategoriesWithFallback(
@@ -52,7 +48,7 @@ export async function fetchProductsWithFallback(
         page: 1,
         page_size: pageSize,
         total_pages: Math.max(1, Math.ceil(data.length / pageSize)),
-      } as PaginatedProducts;
+      };
     }
     throw new Error('Unexpected products response shape');
   } catch {
@@ -60,44 +56,44 @@ export async function fetchProductsWithFallback(
     let list: Product[] = Array.isArray(payload.items) ? [...payload.items] : [];
 
     if (params?.is_featured) {
-      list = list.filter((item) => Boolean((item as any).is_featured));
+      list = list.filter((item) => Boolean(item.is_featured));
     }
     if (params?.category_id) {
-      list = list.filter((item) => Number((item as any).category_id) === Number(params.category_id));
+      list = list.filter((item) => Number(item.category_id) === Number(params.category_id));
     }
     if (params?.gemstone_type) {
       const gt = String(params.gemstone_type).toLowerCase();
       list = list.filter(
         (item) =>
-          String((item as any).gemstone_type || '').toLowerCase().includes(gt) ||
-          getItemTitle(item).toLowerCase().includes(gt)
+          String(item.gemstone_type || '').toLowerCase().includes(gt) ||
+          String(item.name || '').toLowerCase().includes(gt)
       );
     }
     if (params?.origin) {
       const orig = String(params.origin).toLowerCase();
-      list = list.filter((item) => String((item as any).origin || '').toLowerCase().includes(orig));
+      list = list.filter((item) => String(item.origin || '').toLowerCase().includes(orig));
     }
     if (params?.search) {
       const q = String(params.search).toLowerCase();
       list = list.filter(
         (item) =>
-          getItemTitle(item).toLowerCase().includes(q) ||
-          String((item as any).description || '').toLowerCase().includes(q) ||
-          String((item as any).gemstone_type || '').toLowerCase().includes(q) ||
-          String((item as any).origin || '').toLowerCase().includes(q)
+          String(item.name || '').toLowerCase().includes(q) ||
+          String(item.description || '').toLowerCase().includes(q) ||
+          String(item.gemstone_type || '').toLowerCase().includes(q) ||
+          String(item.origin || '').toLowerCase().includes(q)
       );
     }
     if (params?.max_price !== undefined && params?.max_price !== '') {
       const cap = Number(params.max_price);
       if (!Number.isNaN(cap)) {
-        list = list.filter((item) => getItemPrice(item) <= cap);
+        list = list.filter((item) => getItemPricePkr(item) <= cap);
       }
     }
 
     if (params?.sort_by === 'price_asc') {
-      list.sort((a, b) => getItemPrice(a) - getItemPrice(b));
+      list.sort((a, b) => getItemPricePkr(a) - getItemPricePkr(b));
     } else if (params?.sort_by === 'price_desc') {
-      list.sort((a, b) => getItemPrice(b) - getItemPrice(a));
+      list.sort((a, b) => getItemPricePkr(b) - getItemPricePkr(a));
     }
 
     const total = list.length;
@@ -113,7 +109,7 @@ export async function fetchProductsWithFallback(
       page,
       page_size: pageSize,
       total_pages: totalPages,
-    } as PaginatedProducts;
+    };
   }
 }
 
@@ -127,10 +123,7 @@ export async function fetchProductByIdWithFallback(
     const payload = await getDemoPayload();
     const list = Array.isArray(payload.items) ? payload.items : [];
     return (
-      list.find(
-        (item) =>
-          String((item as any).id) === String(id) || String((item as any).slug) === String(id)
-      ) ||
+      list.find((item) => String(item.id) === String(id) || String(item.slug) === String(id)) ||
       list[0] ||
       null
     );
