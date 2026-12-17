@@ -17,6 +17,14 @@ async function getDemoPayload(): Promise<DemoVaultPayload> {
   return cachedPayload;
 }
 
+function getItemTitle(item: any): string {
+  return String(item?.name ?? item?.title ?? '');
+}
+
+function getItemPrice(item: any): number {
+  return Number(item?.price_usd ?? item?.price ?? 0);
+}
+
 export async function fetchCategoriesWithFallback(
   liveFetcher: () => Promise<Category[]>
 ): Promise<Category[]> {
@@ -37,11 +45,13 @@ export async function fetchProductsWithFallback(
     const data = await liveFetcher();
     if (data && Array.isArray(data.items)) return data;
     if (Array.isArray(data)) {
+      const pageSize = Number(params?.page_size) || data.length || 12;
       return {
         items: data,
         total: data.length,
         page: 1,
-        page_size: data.length || 12,
+        page_size: pageSize,
+        total_pages: Math.max(1, Math.ceil(data.length / pageSize)),
       } as PaginatedProducts;
     }
     throw new Error('Unexpected products response shape');
@@ -50,49 +60,50 @@ export async function fetchProductsWithFallback(
     let list: Product[] = Array.isArray(payload.items) ? [...payload.items] : [];
 
     if (params?.is_featured) {
-      list = list.filter((item) => Boolean(item.is_featured));
+      list = list.filter((item) => Boolean((item as any).is_featured));
     }
     if (params?.category_id) {
-      list = list.filter((item) => Number(item.category_id) === Number(params.category_id));
+      list = list.filter((item) => Number((item as any).category_id) === Number(params.category_id));
     }
     if (params?.gemstone_type) {
       const gt = String(params.gemstone_type).toLowerCase();
       list = list.filter(
         (item) =>
-          String(item.gemstone_type || '').toLowerCase().includes(gt) ||
-          String(item.title || '').toLowerCase().includes(gt)
+          String((item as any).gemstone_type || '').toLowerCase().includes(gt) ||
+          getItemTitle(item).toLowerCase().includes(gt)
       );
     }
     if (params?.origin) {
       const orig = String(params.origin).toLowerCase();
-      list = list.filter((item) => String(item.origin || '').toLowerCase().includes(orig));
+      list = list.filter((item) => String((item as any).origin || '').toLowerCase().includes(orig));
     }
     if (params?.search) {
       const q = String(params.search).toLowerCase();
       list = list.filter(
         (item) =>
-          String(item.title || '').toLowerCase().includes(q) ||
-          String(item.description || '').toLowerCase().includes(q) ||
-          String(item.gemstone_type || '').toLowerCase().includes(q) ||
-          String(item.origin || '').toLowerCase().includes(q)
+          getItemTitle(item).toLowerCase().includes(q) ||
+          String((item as any).description || '').toLowerCase().includes(q) ||
+          String((item as any).gemstone_type || '').toLowerCase().includes(q) ||
+          String((item as any).origin || '').toLowerCase().includes(q)
       );
     }
     if (params?.max_price !== undefined && params?.max_price !== '') {
       const cap = Number(params.max_price);
       if (!Number.isNaN(cap)) {
-        list = list.filter((item) => Number(item.price || 0) <= cap);
+        list = list.filter((item) => getItemPrice(item) <= cap);
       }
     }
 
     if (params?.sort_by === 'price_asc') {
-      list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      list.sort((a, b) => getItemPrice(a) - getItemPrice(b));
     } else if (params?.sort_by === 'price_desc') {
-      list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      list.sort((a, b) => getItemPrice(b) - getItemPrice(a));
     }
 
     const total = list.length;
     const page = Math.max(1, Number(params?.page) || 1);
     const pageSize = Math.max(1, Number(params?.page_size) || total || 12);
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const start = (page - 1) * pageSize;
     const items = list.slice(start, start + pageSize);
 
@@ -101,6 +112,7 @@ export async function fetchProductsWithFallback(
       total,
       page,
       page_size: pageSize,
+      total_pages: totalPages,
     } as PaginatedProducts;
   }
 }
@@ -115,7 +127,10 @@ export async function fetchProductByIdWithFallback(
     const payload = await getDemoPayload();
     const list = Array.isArray(payload.items) ? payload.items : [];
     return (
-      list.find((item) => String(item.id) === String(id) || String(item.slug) === String(id)) ||
+      list.find(
+        (item) =>
+          String((item as any).id) === String(id) || String((item as any).slug) === String(id)
+      ) ||
       list[0] ||
       null
     );
