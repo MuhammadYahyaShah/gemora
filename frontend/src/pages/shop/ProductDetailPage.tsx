@@ -1,3 +1,4 @@
+import { fetchProductByIdWithFallback, fetchProductsWithFallback } from '../../api/demoFallback';
 import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -114,7 +115,7 @@ export const ProductDetailPage: React.FC = () => {
   const activeIndex = selectedImg < images.length ? selectedImg : 0;
   const soldOut = product.is_sold || product.stock_quantity <= 0;
 
-  const relatedSpecimens = (relatedData?.items || [])
+  const relatedSpecimens = ((relatedData?.items || []) as Product[])
     .filter((item) => item.id !== product.id)
     .slice(0, 4);
 
