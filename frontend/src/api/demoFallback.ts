@@ -1,16 +1,25 @@
-let cachedPayload: { categories: any[]; items: any[] } | null = null;
+import type { Category, PaginatedProducts, Product } from '../types';
 
-async function getDemoPayload() {
+interface DemoVaultPayload {
+  categories: Category[];
+  items: Product[];
+}
+
+let cachedPayload: DemoVaultPayload | null = null;
+
+async function getDemoPayload(): Promise<DemoVaultPayload> {
   if (cachedPayload) return cachedPayload;
   const res = await fetch('/data/vault-items.json');
   if (!res.ok) {
     throw new Error('Failed to load /data/vault-items.json');
   }
-  cachedPayload = await res.json();
-  return cachedPayload!;
+  cachedPayload = (await res.json()) as DemoVaultPayload;
+  return cachedPayload;
 }
 
-export async function fetchCategoriesWithFallback(liveFetcher: () => Promise<any[]>) {
+export async function fetchCategoriesWithFallback(
+  liveFetcher: () => Promise<Category[]>
+): Promise<Category[]> {
   try {
     const data = await liveFetcher();
     return Array.isArray(data) ? data : [];
@@ -21,17 +30,24 @@ export async function fetchCategoriesWithFallback(liveFetcher: () => Promise<any
 }
 
 export async function fetchProductsWithFallback(
-  liveFetcher: () => Promise<any>,
+  liveFetcher: () => Promise<PaginatedProducts>,
   params?: Record<string, any>
-) {
+): Promise<PaginatedProducts> {
   try {
     const data = await liveFetcher();
     if (data && Array.isArray(data.items)) return data;
-    if (Array.isArray(data)) return { items: data, total: data.length };
+    if (Array.isArray(data)) {
+      return {
+        items: data,
+        total: data.length,
+        page: 1,
+        page_size: data.length || 12,
+      } as PaginatedProducts;
+    }
     throw new Error('Unexpected products response shape');
   } catch {
     const payload = await getDemoPayload();
-    let list = Array.isArray(payload.items) ? [...payload.items] : [];
+    let list: Product[] = Array.isArray(payload.items) ? [...payload.items] : [];
 
     if (params?.is_featured) {
       list = list.filter((item) => Boolean(item.is_featured));
@@ -80,14 +96,19 @@ export async function fetchProductsWithFallback(
     const start = (page - 1) * pageSize;
     const items = list.slice(start, start + pageSize);
 
-    return { items, total, page, page_size: pageSize };
+    return {
+      items,
+      total,
+      page,
+      page_size: pageSize,
+    } as PaginatedProducts;
   }
 }
 
 export async function fetchProductByIdWithFallback(
   id: string | number | undefined,
-  liveFetcher: () => Promise<any>
-) {
+  liveFetcher: () => Promise<Product>
+): Promise<Product | null> {
   try {
     return await liveFetcher();
   } catch {
