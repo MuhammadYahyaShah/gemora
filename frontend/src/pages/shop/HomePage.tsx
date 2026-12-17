@@ -116,7 +116,7 @@ export const HomePage: React.FC = () => {
               <span className="text-[10px] font-semibold tracking-[0.18em] text-[#858078] uppercase">
                 Quick Varieties:
               </span>
-              {POPULAR_SEARCHES.map((term) => (
+              {(Array.isArray(POPULAR_SEARCHES) ? POPULAR_SEARCHES : []).map((term) => (
                 <button
                   key={term}
                   type="button"
@@ -174,7 +174,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {ASYMMETRIC_CATEGORIES.map((cat) => (
+            {(Array.isArray(ASYMMETRIC_CATEGORIES) ? ASYMMETRIC_CATEGORIES : []).map((cat) => (
               <Link
                 key={cat.name}
                 to={`/shop?gemstone_type=${encodeURIComponent(cat.query)}`}

@@ -34,7 +34,7 @@ export const ShopPage: React.FC = () => {
     queryFn: async () => (await api.get<Product[]>('/users/me/wishlist')).data,
   });
 
-  const wishlistIds = new Set(wishlist?.map((p) => p.id) || []);
+  const wishlistIds = new Set((Array.isArray(wishlist?) ? wishlist? : []).map((p) => p.id) || []);
 
   const toggleWishlist = useMutation({
     mutationFn: async (productId: number) => {
@@ -100,7 +100,7 @@ export const ShopPage: React.FC = () => {
 
       {/* Quick Mineral Selector Tabs */}
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        {QUICK_STONES.map((stone) => {
+        {(Array.isArray(QUICK_STONES) ? QUICK_STONES : []).map((stone) => {
           const active = (stone === 'All' && !gemstoneType) || gemstoneType.toLowerCase() === stone.toLowerCase();
           return (
             <button
@@ -147,7 +147,7 @@ export const ShopPage: React.FC = () => {
           className="border border-[#DDD5C7] bg-[#FAF8F4] px-3 py-2 text-xs text-[#111513] focus:border-[#0B1F17] focus:bg-white focus:outline-none"
         >
           <option value="">All Vault Categories</option>
-          {categories?.map((c) => (
+          {(Array.isArray(categories?) ? categories? : []).map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
@@ -211,7 +211,7 @@ export const ShopPage: React.FC = () => {
         </div>
       ) : (
         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {data?.items.map((product) => (
+          {(Array.isArray(data?.items) ? data?.items : []).map((product) => (
             <ProductCard
               key={product.id}
               product={product}
