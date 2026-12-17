@@ -34,7 +34,7 @@ export const ShopPage: React.FC = () => {
     queryFn: async () => (await api.get<Product[]>('/users/me/wishlist')).data,
   });
 
-  const wishlistIds = new Set((Array.isArray(wishlist?) ? wishlist? : []).map((p) => p.id) || []);
+  const wishlistIds = new Set((Array.isArray(wishlist) ? wishlist : []).map((p) => p.id) || []);
 
   const toggleWishlist = useMutation({
     mutationFn: async (productId: number) => {
@@ -147,7 +147,7 @@ export const ShopPage: React.FC = () => {
           className="border border-[#DDD5C7] bg-[#FAF8F4] px-3 py-2 text-xs text-[#111513] focus:border-[#0B1F17] focus:bg-white focus:outline-none"
         >
           <option value="">All Vault Categories</option>
-          {(Array.isArray(categories?) ? categories? : []).map((c) => (
+          {(Array.isArray(categories) ? categories : []).map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
